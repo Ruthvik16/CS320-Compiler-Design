@@ -1,0 +1,62 @@
+warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace, preprocessed source, and associated run script.
+Stack dump:
+0.	Program arguments: /usr/bin/clang-19 -cc1 -triple x86_64-pc-linux-gnu -emit-obj -dumpdir llvmout/Demo- -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name Demo.ll -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=/home/younes/Courses/CLP/clp-labs/labs/lab06 -fcoverage-compilation-dir=/home/younes/Courses/CLP/clp-labs/labs/lab06 -resource-dir /usr/lib/clang/19 -ferror-limit 19 -stack-protector 2 -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o /tmp/Demo-e8f66a.o -x ir llvmout/Demo.ll
+1.	Code generation
+2.	Running pass 'Function Pass Manager' on module 'llvmout/Demo.ll'.
+3.	Running pass 'X86 DAG->DAG Instruction Selection' on function '@Std_intToString'
+ #0 0x000079c41a819920 llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) /usr/src/debug/llvm/llvm-19.1.7.src/lib/Support/Unix/Signals.inc:723:22
+ #1 0x000079c41a8168bd llvm::sys::RunSignalHandlers() /usr/src/debug/llvm/llvm-19.1.7.src/lib/Support/Signals.cpp:105:20
+ #2 0x000079c41a8168bd SignalHandler /usr/src/debug/llvm/llvm-19.1.7.src/lib/Support/Unix/Signals.inc:403:31
+ #3 0x000079c419a4def0 (/usr/lib/libc.so.6+0x3def0)
+ #4 0x000079c41b2a0d06 llvm::Use::get() const /usr/src/debug/llvm/llvm-19.1.7.src/include/llvm/IR/Use.h:66:31
+ #5 0x000079c41b2a0d06 llvm::PHINode::getOperand(unsigned int) const /usr/src/debug/llvm/llvm-19.1.7.src/include/llvm/IR/Instructions.h:2730:1
+ #6 0x000079c41b2a0d06 llvm::PHINode::getIncomingValue(unsigned int) const /usr/src/debug/llvm/llvm-19.1.7.src/include/llvm/IR/Instructions.h:2578:22
+ #7 0x000079c41b2a0d06 llvm::PHINode::getIncomingValueForBlock(llvm::BasicBlock const*) const /usr/src/debug/llvm/llvm-19.1.7.src/include/llvm/IR/Instructions.h:2680:28
+ #8 0x000079c41b2a0d06 llvm::FastISel::handlePHINodesInSuccessorBlocks(llvm::BasicBlock const*) /usr/src/debug/llvm/llvm-19.1.7.src/lib/CodeGen/SelectionDAG/FastISel.cpp:2298:55
+ #9 0x000079c41b2a1b95 llvm::FastISel::selectInstruction(llvm::Instruction const*) /usr/src/debug/llvm/llvm-19.1.7.src/lib/CodeGen/SelectionDAG/FastISel.cpp:1611:5
+#10 0x000079c41b4be9e1 llvm::SelectionDAGISel::SelectAllBasicBlocks(llvm::Function const&) /usr/src/debug/llvm/llvm-19.1.7.src/lib/CodeGen/SelectionDAG/SelectionDAGISel.cpp:1738:9
+#11 0x000079c41b4c0d14 llvm::SelectionDAGISel::runOnMachineFunction(llvm::MachineFunction&) /usr/src/debug/llvm/llvm-19.1.7.src/lib/CodeGen/SelectionDAG/SelectionDAGISel.cpp:632:22
+#12 0x000079c41b4aed3e llvm::OptLevelChanger::~OptLevelChanger() /usr/src/debug/llvm/llvm-19.1.7.src/lib/CodeGen/SelectionDAG/SelectionDAGISel.cpp:268:7
+#13 0x000079c41b4aed3e llvm::SelectionDAGISelLegacy::runOnMachineFunction(llvm::MachineFunction&) /usr/src/debug/llvm/llvm-19.1.7.src/lib/CodeGen/SelectionDAG/SelectionDAGISel.cpp:375:1
+#14 0x000079c41b4aed3e llvm::SelectionDAGISelLegacy::runOnMachineFunction(llvm::MachineFunction&) /usr/src/debug/llvm/llvm-19.1.7.src/lib/CodeGen/SelectionDAG/SelectionDAGISel.cpp:346:6
+#15 0x000079c41adbe499 llvm::MachineFunctionPass::runOnFunction(llvm::Function&) /usr/src/debug/llvm/llvm-19.1.7.src/lib/CodeGen/MachineFunctionPass.cpp:94:33
+#16 0x000079c41a9eb3e3 llvm::FPPassManager::runOnFunction(llvm::Function&) /usr/src/debug/llvm/llvm-19.1.7.src/lib/IR/LegacyPassManager.cpp:1440:40
+#17 0x000079c41a9eb7d4 llvm::ilist_detail::node_base_prevnext<llvm::ilist_node_base<false, void>, false>::getNext() const /usr/src/debug/llvm/llvm-19.1.7.src/include/llvm/ADT/ilist_node_base.h:28:38
+#18 0x000079c41a9eb7d4 llvm::ilist_node_impl<llvm::ilist_detail::node_options<llvm::Function, false, false, void, false, void>>::getNext() /usr/src/debug/llvm/llvm-19.1.7.src/include/llvm/ADT/ilist_node.h:117:66
+#19 0x000079c41a9eb7d4 llvm::ilist_iterator<llvm::ilist_detail::node_options<llvm::Function, false, false, void, false, void>, false, false>::operator++() /usr/src/debug/llvm/llvm-19.1.7.src/include/llvm/ADT/ilist_iterator.h:187:25
+#20 0x000079c41a9eb7d4 llvm::FPPassManager::runOnModule(llvm::Module&) /usr/src/debug/llvm/llvm-19.1.7.src/lib/IR/LegacyPassManager.cpp:1485:22
+#21 0x000079c41a9ed2af runOnModule /usr/src/debug/llvm/llvm-19.1.7.src/lib/IR/LegacyPassManager.cpp:1562:7
+#22 0x000079c41a9ed2af llvm::legacy::PassManagerImpl::run(llvm::Module&) /usr/src/debug/llvm/llvm-19.1.7.src/lib/IR/LegacyPassManager.cpp:541:55
+#23 0x000079c423f39034 llvm::TimeTraceScope::~TimeTraceScope() /usr/include/llvm/Support/TimeProfiler.h:189:0
+#24 0x000079c423f39034 RunCodegenPipeline /usr/src/debug/clang/clang-19.1.7.src/lib/CodeGen/BackendUtil.cpp:1158:0
+#25 0x000079c423f39034 EmitAssembly /usr/src/debug/clang/clang-19.1.7.src/lib/CodeGen/BackendUtil.cpp:1180:0
+#26 0x000079c423f39034 clang::EmitBackendOutput(clang::DiagnosticsEngine&, clang::HeaderSearchOptions const&, clang::CodeGenOptions const&, clang::TargetOptions const&, clang::LangOptions const&, llvm::StringRef, llvm::Module*, clang::BackendAction, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>, std::unique_ptr<llvm::raw_pwrite_stream, std::default_delete<llvm::raw_pwrite_stream>>, clang::BackendConsumer*) /usr/src/debug/clang/clang-19.1.7.src/lib/CodeGen/BackendUtil.cpp:1341:0
+#27 0x000079c424305ffe llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>::release() /usr/include/llvm/ADT/IntrusiveRefCntPtr.h:232:9
+#28 0x000079c424305ffe llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>::~IntrusiveRefCntPtr() /usr/include/llvm/ADT/IntrusiveRefCntPtr.h:196:34
+#29 0x000079c424305ffe clang::CodeGenAction::ExecuteAction() /usr/src/debug/clang/clang-19.1.7.src/lib/CodeGen/CodeGenAction.cpp:1225:54
+#30 0x000079c424b021a1 clang::FrontendAction::Execute() /usr/src/debug/clang/clang-19.1.7.src/lib/Frontend/FrontendAction.cpp:1078:21
+#31 0x000079c424a9808f llvm::Error::getPtr() const /usr/include/llvm/Support/Error.h:282:12
+#32 0x000079c424a9808f llvm::Error::operator bool() /usr/include/llvm/Support/Error.h:242:22
+#33 0x000079c424a9808f clang::CompilerInstance::ExecuteAction(clang::FrontendAction&) /usr/src/debug/clang/clang-19.1.7.src/lib/Frontend/CompilerInstance.cpp:1061:42
+#34 0x000079c424b5ce85 std::__shared_ptr<clang::FrontendOptions, (__gnu_cxx::_Lock_policy)2>::get() const /usr/include/c++/14.2.1/bits/shared_ptr_base.h:1667:0
+#35 0x000079c424b5ce85 std::__shared_ptr_access<clang::FrontendOptions, (__gnu_cxx::_Lock_policy)2, false, false>::_M_get() const /usr/include/c++/14.2.1/bits/shared_ptr_base.h:1364:0
+#36 0x000079c424b5ce85 std::__shared_ptr_access<clang::FrontendOptions, (__gnu_cxx::_Lock_policy)2, false, false>::operator*() const /usr/include/c++/14.2.1/bits/shared_ptr_base.h:1350:0
+#37 0x000079c424b5ce85 clang::CompilerInvocation::getFrontendOpts() /usr/src/debug/clang/clang-19.1.7.src/include/clang/Frontend/CompilerInvocation.h:259:0
+#38 0x000079c424b5ce85 clang::CompilerInstance::getFrontendOpts() /usr/src/debug/clang/clang-19.1.7.src/include/clang/Frontend/CompilerInstance.h:312:0
+#39 0x000079c424b5ce85 clang::ExecuteCompilerInvocation(clang::CompilerInstance*) /usr/src/debug/clang/clang-19.1.7.src/lib/FrontendTool/ExecuteCompilerInvocation.cpp:281:0
+#40 0x000063ba91c5c832 cc1_main(llvm::ArrayRef<char const*>, char const*, void*) /usr/src/debug/clang/clang-19.1.7.src/tools/driver/cc1_main.cpp:284:40
+#41 0x000063ba91c6104e ExecuteCC1Tool /usr/src/debug/clang/clang-19.1.7.src/tools/driver/driver.cpp:215:20
+#42 0x000063ba91c61de3 clang_main(int, char**, llvm::ToolContext const&) /usr/src/debug/clang/clang-19.1.7.src/tools/driver/driver.cpp:256:26
+#43 0x000063ba91c54f65 main /usr/src/debug/clang/clang-19.1.7.src/build/tools/driver/clang-driver.cpp:18:1
+#44 0x000079c419a376b5 __libc_start_call_main /usr/src/debug/glibc/glibc/csu/../sysdeps/nptl/libc_start_call_main.h:74:3
+#45 0x000079c419a37769 call_init /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:128:20
+#46 0x000079c419a37769 __libc_start_main /usr/src/debug/glibc/glibc/csu/../csu/libc-start.c:347:5
+#47 0x000063ba91c54fc5 _start (/usr/bin/clang-19+0xafc5)
+clang: error: unable to execute command: Segmentation fault (core dumped)
+clang: error: clang frontend command failed due to signal (use -v to see invocation)
+clang version 19.1.7
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/bin
+clang: note: diagnostic msg: Error generating preprocessed source(s) - no preprocessable inputs.

@@ -1,0 +1,92 @@
+// Include single- and multi-line comments
+
+/*
+Comment for lexer testing
+*/
+object Raytracer
+
+
+abstract class Vec
+case class Vec3(x:Int(32), y:Int(32), z:Int(32)) extends Vec
+
+
+def dot(v1:Vec, v2: Vec):Int(32) ={
+    v1 match{
+        case Vec3(x1, y1, z1) =>
+            v2 match {
+                case Vec3(x2, y2, z2) => x1 * x2 + y1 * y2 + z1 * z2
+                case _ => error("Wrong vec type")
+            }
+        case _ => error("Wrong vec type")
+    }
+}
+
+
+abstract class Mesh
+case class Plane(x:Vec, n:Vec) extends Mesh
+case class Sphere(center:Vec, radius:Int(32)) extends Mesh
+
+abstract class Ray
+case class DirRay(start:Vec, dir:Vec) extends Ray
+
+def intersect(ray:Ray, mesh:Mesh):String = {
+    ray match{
+        case DirRay(start, dir) => 
+            mesh match{
+                case Plane(_, _) => 
+                    dir match{
+                        case Vec3(x, y, z) => if(y < 0){"#"} else {"*"}
+                        case _ => "*"
+                    }
+                case Sphere(_,_) =>
+                    dir match{
+                        case Vec3(x, y, z) => if( x*x + y*y < 65536/4*65536){"#"} else {"*"}
+                        case _ => "*"
+                    }
+
+            }
+        case _ => "*"
+    }
+}
+
+def innerRow(xcoord:Int(32), ycoord:Int(32), width:Int(32), height:Int(32), mesh:Mesh):String = {
+    //Std.printString("Nothing here yet")
+    if( width/2 < xcoord){
+        ""
+    }
+    else{
+        val ray:Ray = DirRay(Vec3(0,0,0), Vec3(xcoord * 65536/(width), ycoord * 65536/(height),0));
+        innerRow(xcoord + 1, ycoord, width, height, mesh) ++ intersect(ray, mesh)
+    }
+}
+def innerCol(ycoord:Int(32), width:Int(32), height:Int(32), mesh:Mesh):Unit = {
+    if(height/2 < ycoord){
+        ()
+    }
+    else{
+        Std.printString(innerRow(-width/2, ycoord, width, height, mesh));
+        innerCol(ycoord+1, width, height, mesh)
+    }
+
+}
+
+def render(w:Int(32), h:Int(32), mesh:Mesh):Unit = {
+    innerCol(-h/2, w, h, mesh)
+}
+
+
+Std.printString("Please input the width of the image");
+val w: Int(32) = Std.readInt();
+Std.printString("Now input the height of the image");
+val h: Int(32) = Std.readInt();
+
+// For pattern matching / error testing
+Std.printString("What kind of geometry should be rendered? (0: sphere, 1:plane)");
+val meshInd:Int(32) = Std.readInt();
+
+val mesh:Mesh = if (meshInd == 0) {Sphere(Vec3(0,0,-1), 1) }
+    else {Plane(Vec3(0,-1,0), Vec3(0,1,0))};
+
+render(w,h, mesh)
+
+end Raytracer

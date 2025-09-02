@@ -1,0 +1,57 @@
+object AlexaTest
+
+abstract class List
+case class Nil() extends List
+case class Cons(h: Int(32), t: List) extends List
+
+def toString1(l : List): String = { l match {
+    case Cons(h, Nil()) => Std.intToString(h)
+    case Cons(h, t) => Std.intToString(h) ++ ", " ++ toString1(t)
+  }}
+
+def toString(l: List): String = { l match {
+    case Nil() => "List()"
+    case more => "List(" ++ toString1(more) ++ ")"
+  }} //can also interpret the lib file before 
+
+
+def range(from: Int(32), to: Int(32)): List = {
+  if (to < from) { Nil() }
+  else {
+    Cons(from, range(from + 1, to))
+  }
+}
+
+def variableTest(length: Int(32)): Unit = {
+    val length: Int(32) = 3; //amy allows variables same name as parameter, should shadow the parameter
+    val list: List = range(0, length);
+    Std.printString(toString(list) ++ "is the list created.")
+}
+
+abstract class INSIDE
+case class inner(n: Int(32)) extends INSIDE
+
+abstract class FOOO
+case class fi() extends FOOO
+case class fum(fee: INSIDE) extends FOOO
+
+val length: Int(32) = Std.readInt();
+Std.printString(Std.intToString(length) ++ " was the number entered.");
+variableTest(length);
+(val x: String = (length%2) match {
+  case 0 => "even"
+  case 1 => "odd"
+};
+val newval: String = "the value entered is " ++ x;
+Std.printString(newval));
+
+val classVal:FOOO = fum(inner(32));
+
+val failure: String = classVal match{
+  case fum(inner(1)) => "WRONG"
+  case fum(inner(x)) => "passed"
+};
+
+Std.printString(failure)
+
+end AlexaTest

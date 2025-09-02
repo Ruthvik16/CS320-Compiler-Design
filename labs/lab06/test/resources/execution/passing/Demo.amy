@@ -1,0 +1,29 @@
+
+object Demo
+  def intToString(i: Int(32)): String = {
+    if (i < 0) {
+      "-" ++ intToString(-i)
+    } else {
+      val rem: Int(32) = i % 10;
+      val div: Int(32) = i / 10;
+      Std.printString(Std.digitToString(rem));
+      if (div == 0) { Std.digitToString(rem) }
+      else { intToString(div) ++ Std.digitToString(rem) }
+    }
+  }
+
+def testFun(i: Int(32)): String = {
+	if (i < 0) {
+	      "-"
+	    } else {
+		val l: Int(32) = 5;
+	      if (5 == 0) {"+"}
+	      else {"/"}
+	    }
+	}
+
+	if (false) {1+2+3+4} else {5}; 
+	Std.printString("What a lovely day..."); 
+	Std.printString("What a lovely day..." ++ " Perhaps...");
+	Std.printString(Std.digitToString(5))
+end Demo

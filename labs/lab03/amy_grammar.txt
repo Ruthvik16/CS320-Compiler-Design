@@ -1,0 +1,90 @@
+Figure 1: Syntax of Amy
+
+Program ::= Module∗
+
+Module ::= object Id Definition∗ Expr? end Id
+Definition ::= AbstractClassDef | CaseClassDef | FunDef
+
+AbstractClassDef ::= abstract class Id
+CaseClassDef ::= case class Id ( Params ) extends Id
+
+FunDef ::= def Id ( Params ) : Type = { Expr }
+Params ::= ϵ | ParamDef [ , ParamDef ]∗
+
+ParamDef ::= Id : Type
+Type ::= Int ( 32 ) | String | Boolean | Unit | [ Id . ]? Id
+Expr ::= Id
+       | Literal
+       | Expr BinOp Expr
+       | UnaryOp Expr
+       | [ Id . ]? Id ( Args )
+       | Expr ; Expr
+       | val ParamDef = Expr ; Expr
+       | if ( Expr ) { Expr } else { Expr }
+       | Expr match { MatchCase+ }
+       | error ( Expr )
+       | ( Expr )
+
+Literal ::= true | false | ( )
+          | IntLiteral | StringLiteral        
+
+BinOp ::= + | - | * | / | % | < | <=
+        | && | || | == | ++
+
+UnaryOp ::= - | !
+
+MatchCase ::= case Pattern => Expr
+Pattern ::= [ Id . ]? Id ( Patterns ) | Id | Literal | _
+Patterns ::= ϵ | Pattern [ , Pattern ]∗
+
+Args ::= ϵ | Expr [ , Expr ]∗
+
+----------------------------
+
+LL(1) version of the syntax of Amy
+
+Program ::= Module∗
+
+Module ::= object Id Definition∗ Expr? end Id
+Definition ::= AbstractClassDef | CaseClassDef | FunDef
+
+AbstractClassDef ::= abstract class Id
+CaseClassDef ::= case class Id ( Params ) extends Id
+
+FunDef ::= def Id ( Params ) : Type = { Expr }
+Params ::= ϵ | ParamDef [ , ParamDef ]∗         NULLABLE
+
+ParamDef ::= Id : Type
+Type ::= Int ( 32 ) | String | Boolean | Unit | [ Id . ]? Id
+
+
+Expr ::= LExpr [RExpr]?         // Modified epression rule
+
+LExpr:      // !!!! Id is missing
+       | Literal
+       | UnaryOp Expr
+       | [ Id . ]? Id ( Args )
+       | val ParamDef = Expr ; Expr
+       | if ( Expr ) { Expr } else { Expr }
+       | error ( Expr )
+       | ( Expr )
+
+RExpr:
+      | BinOp Expr
+      | ; Expr
+      | match { MatchCase+ }
+
+Literal ::= true | false | ( )
+          | IntLiteral | StringLiteral
+
+BinOp ::= + | - | * | / | % | < | <=
+        | && | || | == | ++
+
+UnaryOp ::= - | !
+
+MatchCase ::= case Pattern => Expr
+Pattern ::= Id RPattern | Literal | _           NEW, NULLABLE
+RPattern ::= ϵ | [ .  Id ]? ( Patterns )          // Modified Pattern rule
+Patterns ::= ϵ | Pattern [ , Pattern ]∗         NULLABLE
+
+Args ::= ϵ | Expr [ , Expr ]∗       NULLABLE

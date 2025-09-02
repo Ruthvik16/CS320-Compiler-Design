@@ -1,0 +1,56 @@
+object RuthvikTest
+    // Trying to work out a program that can perform linear search i.e. given a list and a number, tells us whether the number is present in the list
+    abstract class List
+    case class Nil() extends List
+    case class Cons(h: Int(32), t: List) extends List
+
+    def make_array(): List = {
+        // Secret Code for termination 143
+        Std.printString("Please enter the next number of the list, if you want to terminate enter the secret code");
+        val next_num: Int(32) = Std.readInt();
+        if (next_num == 143){
+            Nil()
+        }
+        else{
+            Cons(next_num, make_array())
+        }
+    }
+    // Also present in the library
+    def indexOf(l: List, i: Int(32)): Int(32) = {
+        l match {
+          case Nil() => -1
+          case Cons(h, t) =>
+            if (h == i) { 0 }
+            else {
+              val rec: Int(32) = indexOf(t, i);
+              if (0 <= rec) { rec + 1 }
+              else { -1 }
+            }
+        }
+      }
+
+    def search_array(l : List , value : Int(32)): Int(32) = {
+        l match {
+            case Cons(value, t) => 1
+            case Nil() => 0
+            case Cons(_,t) => search_array(t,value)
+        }        
+    }
+
+    def output(found : Int(32)) : Boolean = {
+        if (0 <= found){
+            true
+        }
+        else{
+            false
+        }
+    }
+
+    val arr: List = make_array();
+    Std.printString("What is the number you need?");
+    val value: Int(32) = Std.readInt();
+    val found: Int(32) = indexOf(arr,value);    
+    val final: Boolean = output(found);
+    Std.printString("The fact that the number is present is: " ++ Std.booleanToString(final))
+
+end RuthvikTest
